@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Fulan & Fulanah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body { font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        
+        .bg-lavender-light { background-color: #f3e8ff; }
+        .text-lavender-dark { color: #6b21a8; }
+        .bg-lavender-gradient {
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Overlay for Hero */
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(107, 33, 168, 0.2), rgba(0, 0, 0, 0.5));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f3e8ff; }
+        ::-webkit-scrollbar-thumb { background: #c084fc; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden">
+
+    <!-- Play Music Button (Fixed) -->
+    <div id="music-control" class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleMusic()" class="bg-purple-600 text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform">
+            <span id="music-icon">🎵</span>
+        </button>
+    </div>
+
+    <!-- Hidden YouTube Player -->
+    <div id="player" style="display:none"></div>
+
+    <!-- Cover Section -->
+    <section id="cover" class="relative h-screen flex items-center justify-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-[10000ms] hover:scale-110" 
+             style="background-image: url('https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&q=80');">
+        </div>
+        <div class="absolute inset-0 hero-overlay"></div>
+        <div class="relative z-10 text-white" data-aos="zoom-in">
+            <p class="uppercase tracking-widest text-sm mb-4">The Wedding of</p>
+            <h1 class="text-6xl md:text-8xl font-cursive mb-6">Fulan & Fulanah</h1>
+            <p class="text-xl md:text-2xl font-light italic mb-8">Minggu, 01 Mei 2030</p>
+            <button onclick="openInvitation()" class="bg-white text-purple-900 px-8 py-3 rounded-full font-semibold hover:bg-purple-100 transition-all shadow-xl">
+                Buka Undangan
+            </button>
+        </div>
+    </section>
+
+    <main id="main-content" class="hidden">
+        
+        <!-- Hero Couple -->
+        <section class="py-20 bg-lavender-gradient">
+            <div class="container mx-auto px-4 text-center">
+                <div class="max-w-4xl mx-auto glass-morphism p-8 rounded-3xl shadow-2xl" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1541250848049-b4f71413cc30?auto=format&fit=crop&q=80" 
+                         alt="Cincin Kawin" 
+                         class="w-48 h-48 mx-auto rounded-full object-cover border-4 border-purple-300 mb-8 shadow-lg">
+                    <h2 class="text-4xl font-serif text-purple-900 mb-4">Assalamu’alaikum Wr. Wb.</h2>
+                    <p class="text-lg leading-relaxed mb-10 text-slate-600">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div data-aos="fade-right">
+                            <h3 class="text-3xl font-cursive text-purple-800">Fulan</h3>
+                            <p class="text-sm font-semibold text-slate-500">Putra dari Bpk. X & Ibu Y</p>
+                        </div>
+                        <div class="text-4xl font-cursive text-purple-400">&</div>
+                        <div data-aos="fade-left">
+                            <h3 class="text-3xl font-cursive text-purple-800">Fulanah</h3>
+                            <p class="text-sm font-semibold text-slate-500">Putri dari Bpk. A & Ibu B</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Countdown -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-3xl font-serif mb-10 text-purple-900" data-aos="fade-down">Menghitung Hari</h2>
+                <div id="countdown" class="flex justify-center gap-4 md:gap-8">
+                    <div class="text-center" data-aos="flip-left">
+                        <div id="days" class="text-4xl md:text-5xl font-bold text-purple-600 bg-purple-50 w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-2xl shadow-inner italic border border-purple-200">00</div>
+                        <p class="text-xs uppercase mt-2 font-semibold">Hari</p>
+                    </div>
+                    <div class="text-center" data-aos="flip-left" data-aos-delay="100">
+                        <div id="hours" class="text-4xl md:text-5xl font-bold text-purple-600 bg-purple-50 w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-2xl shadow-inner italic border border-purple-200">00</div>
+                        <p class="text-xs uppercase mt-2 font-semibold">Jam</p>
+                    </div>
+                    <div class="text-center" data-aos="flip-left" data-aos-delay="200">
+                        <div id="minutes" class="text-4xl md:text-5xl font-bold text-purple-600 bg-purple-50 w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-2xl shadow-inner italic border border-purple-200">00</div>
+                        <p class="text-xs uppercase mt-2 font-semibold">Menit</p>
+                    </div>
+                    <div class="text-center" data-aos="flip-left" data-aos-delay="300">
+                        <div id="seconds" class="text-4xl md:text-5xl font-bold text-purple-600 bg-purple-50 w-20 h-20 md:w-24 md:h-24 flex items-center justify-center rounded-2xl shadow-inner italic border border-purple-200">00</div>
+                        <p class="text-xs uppercase mt-2 font-semibold">Detik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Waktu & Lokasi -->
+        <section class="py-20 parallax relative" style="background-image: url('https://images.unsplash.com/photo-1522673607200-164883eecd0c?auto=format&fit=crop&q=80');">
+            <div class="absolute inset-0 bg-purple-900/60 backdrop-blur-sm"></div>
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <!-- Akad -->
+                    <div class="bg-white/90 p-10 rounded-3xl text-center shadow-xl" data-aos="fade-up">
+                        <div class="text-purple-600 text-4xl mb-4">💍</div>
+                        <h3 class="text-3xl font-serif mb-4 text-purple-900">Akad Nikah</h3>
+                        <div class="border-y border-purple-200 py-4 mb-6">
+                            <p class="font-bold text-xl">Minggu, 01 Mei 2030</p>
+                            <p class="text-lg">Pukul 08:00 WIB</p>
+                        </div>
+                        <p class="mb-6">Kota Tasikmalaya, Jawa Barat</p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">Lihat Lokasi</a>
+                    </div>
+                    <!-- Resepsi -->
+                    <div class="bg-white/90 p-10 rounded-3xl text-center shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-purple-600 text-4xl mb-4">🥂</div>
+                        <h3 class="text-3xl font-serif mb-4 text-purple-900">Resepsi</h3>
+                        <div class="border-y border-purple-200 py-4 mb-6">
+                            <p class="font-bold text-xl">Minggu, 01 Mei 2030</p>
+                            <p class="text-lg">Pukul 11:00 WIB - Selesai</p>
+                        </div>
+                        <p class="mb-6">Kota Tasikmalaya, Jawa Barat</p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-block bg-purple-600 text-white px-6 py-2 rounded-full hover:bg-purple-700 transition">Lihat Lokasi</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Galeri -->
+        <section class="py-20 bg-slate-50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-4xl font-serif mb-12 text-purple-900" data-aos="fade-up">Momen Kebahagiaan</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.unsplash.com/photo-1465495910483-0d67498997c3?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="400">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                    <div class="overflow-hidden rounded-xl shadow-md" data-aos="zoom-in" data-aos-delay="500">
+                        <img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&q=80" class="w-full h-64 object-cover hover:scale-110 transition duration-500 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wedding Gift -->
+        <section class="py-20 bg-lavender-light">
+            <div class="container mx-auto px-4 max-w-2xl">
+                <div class="bg-white p-10 rounded-3xl shadow-xl text-center" data-aos="fade-up">
+                    <h2 class="text-3xl font-serif mb-6 text-purple-900">Kado Pernikahan</h2>
+                    <p class="mb-8 text-slate-600 italic">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan kasih Anda, Anda dapat mengirimkannya melalui:</p>
+                    
+                    <div class="bg-purple-50 p-6 rounded-2xl border border-dashed border-purple-300">
+                        <p class="font-bold text-xl mb-2">DANA</p>
+                        <p id="bank-acc" class="text-2xl font-mono tracking-wider text-purple-700">08123456789</p>
+                        <p class="text-sm text-slate-500 mb-4">A.N. FULAN</p>
+                        <button onclick="copyToClipboard('08123456789')" class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-700">Salin No. Rekening</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & Guestbook -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- RSVP Form -->
+                    <div data-aos="fade-right">
+                        <h2 class="text-3xl font-serif mb-6 text-purple-900">Konfirmasi Kehadiran</h2>
+                        <form id="rsvp-form" class="space-y-4">
+                            <input type="text" placeholder="Nama Lengkap" class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-purple-300 outline-none" required>
+                            <select class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-purple-300 outline-none">
+                                <option>Jumlah Tamu</option>
+                                <option>1 Orang</option>
+                                <option>2 Orang</option>
+                            </select>
+                            <select class="w-full p-3 border rounded-xl focus:ring-2 focus:ring-purple-300 outline-none">
+                                <option>Konfirmasi Kehadiran</option>
+                                <option>Hadir</option>
+                                <option>Tidak Hadir</option>
+                                <option>Masih Ragu</option>
+                            </select>
+                            <button class="w-full bg-purple-600 text-white py-3 rounded-xl hover:bg-purple-700 shadow-lg">Kirim Konfirmasi</button>
+                        </form>
+                    </div>
+                    <!-- Guestbook -->
+                    <div data-aos="fade-left">
+                        <h2 class="text-3xl font-serif mb-6 text-purple-900">Ucapan & Doa</h2>
+                        <p class="text-sm italic text-slate-500 mb-4 italic">Berikan ucapan terbaik Anda untuk kedua mempelai...</p>
+                        <div class="bg-slate-50 p-6 rounded-2xl h-80 overflow-y-auto space-y-4 mb-4 border shadow-inner">
+                            <div class="bg-white p-3 rounded-lg shadow-sm border-l-4 border-purple-400">
+                                <p class="text-xs font-bold text-purple-800">Sahabat Fulan</p>
+                                <p class="text-sm">Selamat ya bro! Semoga samawa dan lancar sampai hari H!</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg shadow-sm border-l-4 border-purple-400">
+                                <p class="text-xs font-bold text-purple-800">Keluarga Besar</p>
+                                <p class="text-sm">Barakallah, ikut bahagia. Semoga acaranya berkah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-10 bg-purple-900 text-white text-center">
+            <h2 class="text-3xl font-cursive mb-4">Fulan & Fulanah</h2>
+            <p class="text-sm font-light opacity-75">Sampai Jumpa di Hari Bahagia Kami</p>
+            <div class="mt-8 pt-8 border-t border-purple-800 text-xs opacity-50">
+                Created with Love for Fulan & Fulanah
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // Init Animation
+        AOS.init({ duration: 1000, once: true });
+
+        // Open Invitation
+        function openInvitation() {
+            document.getElementById('main-content').classList.remove('hidden');
+            document.body.classList.remove('overflow-hidden');
+            window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+            playMusic();
+        }
+
+        // Countdown Timer
+        const targetDate = new Date("2030-05-01T08:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+        }
+        setInterval(updateCountdown, 1000);
+
+        // Music Integration (YouTube API)
+        var player;
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0',
+                width: '0',
+                videoId: 'V1MZp3ESWf8',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'V1MZp3ESWf8'
+                },
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        function onPlayerReady(event) {
+            // Player is ready
+        }
+
+        let isPlaying = false;
+        function toggleMusic() {
+            if (isPlaying) {
+                player.pauseVideo();
+                document.getElementById('music-icon').innerText = '🔇';
+            } else {
+                player.playVideo();
+                document.getElementById('music-icon').innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function playMusic() {
+            player.playVideo();
+            isPlaying = true;
+            document.getElementById('music-icon').innerText = '🎵';
+        }
+
+        // Copy Account Number
+        function copyToClipboard(text) {
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = text;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Tersalin!";
+            btn.classList.replace('bg-purple-600', 'bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.replace('bg-green-600', 'bg-purple-600');
+            }, 2000);
+        }
+
+        // Simple Form Submission (Mock)
+        document.getElementById('rsvp-form').onsubmit = function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button');
+            btn.innerText = "Berhasil Terkirim!";
+            btn.disabled = true;
+            btn.classList.replace('bg-purple-600', 'bg-green-600');
+        };
+    </script>
+</body>
+</html>
